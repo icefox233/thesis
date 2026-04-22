@@ -3,3 +3,80 @@
 %% 
 %%
 
+\chapter{相关理论与问题建模}
+
+\noindent
+在第一章明确研究背景、问题定位与技术路线的基础上，本文进一步围绕单无人机航迹优化问题所涉及的核心理论展开分析。为了保证后续算法设计具有清晰的数学描述和可复现的实现基础，本章首先对二维任务空间、障碍物模型及航迹约束进行统一建模；随后分别介绍 RRT 参考路径生成原理、Dubins 曲线平滑原理以及粒子群优化机制。上述内容既构成第三章算法设计的理论支撑，也为第四章实验评价中的指标解释提供必要依据。
+
+\section{任务空间与约束建模}
+为突出曲率受限单无人机航迹优化问题的关键特征，并兼顾算法分析、程序实现与实验验证的可操作性，本文将研究场景抽象为二维静态障碍环境。在该假设下，任务空间可表示为
+\begin{equation}
+	S = \left\{(x,y)\mid 0 \le x \le x_{\max},\ 0 \le y \le y_{\max}\right\},
+\end{equation}
+障碍物集合记为
+\begin{equation}
+	H = \{h_1,h_2,\ldots,h_n\},
+\end{equation}
+其中每个障碍物可表示为
+\begin{equation}
+	h_i=(x_i,y_i,r_i), \qquad i=1,2,\ldots,n,
+\end{equation}
+即以 $(x_i,y_i)$ 为圆心、$r_i$ 为半径的圆形禁飞区域。无人机起点与终点位置分别记为 $P_s(x_s,y_s)$ 和 $P_g(x_g,y_g)$，相应航向角分别为 $\theta_s$ 与 $\theta_g$。于是，起终点位姿可统一写为
+\begin{equation}
+	Q_s=(P_s,\theta_s), \qquad Q_g=(P_g,\theta_g).
+\end{equation}
+
+设无人机航迹为参数曲线 $\sigma(s)=(x(s),y(s),\theta(s))$，其中 $s$ 为沿路径的弧长参数。在上述建模框架下，航迹规划问题可表述为：在满足避障、起终点位姿约束和最小转弯半径约束的条件下，寻找一条由 $Q_s$ 到 $Q_g$ 的可执行航迹，并使总航迹长度尽可能短。类似的多约束路径规划建模在受曲率限制的无人机轨迹优化研究中较为常见\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa,kumar2023novel,zhaotong2025wurenjihangjizhinengguihuasuanfayanjiu}。若以综合代价形式描述，则可写为
+\begin{equation}
+	J(\sigma)=w_1 L(\sigma)+w_2 C_{\mathrm{safe}}(\sigma)+w_3 C_{\mathrm{smooth}}(\sigma),
+\end{equation}
+其中 $L(\sigma)$ 为航迹长度，$C_{\mathrm{safe}}(\sigma)$ 为安全代价，$C_{\mathrm{smooth}}(\sigma)$ 为平滑性代价，$w_1,w_2,w_3$ 为权重系数。
+
+为了使所建立的模型既能够体现无人机航迹规划的工程约束，又便于后续算法求解，本文主要考虑以下三类约束：
+\begin{enumerate}
+	\item 起终点位姿约束：
+	\begin{equation}
+		\sigma(0)=Q_s, \qquad \sigma(L)=Q_g.
+	\end{equation}
+	\item 障碍物避碰约束：若安全裕度记为 $d_{\mathrm{safe}}$，则轨迹上任一点到任一障碍物圆心的距离应满足
+	\begin{equation}
+		\sqrt{(x(s)-x_i)^2+(y(s)-y_i)^2} \ge r_i+d_{\mathrm{safe}}, \qquad \forall h_i \in H.
+	\end{equation}
+	\item 最小转弯半径约束：设无人机最小转弯半径为 $r_{\min}$，则轨迹曲率 $\kappa(s)$ 应满足
+	\begin{equation}
+		\kappa(s) \le \frac{1}{r_{\min}}.
+	\end{equation}
+\end{enumerate}
+
+其中，路径长度最小化体现任务效率需求，安全约束体现避障可靠性要求，而曲率约束则直接对应无人机的运动学可执行性\cite{dubins1957curves,wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa,luowenguan2025jiyuzhinengsuanfadewurenjiyingjihangjiyouhuayanjiu}。需要说明的是，式中的综合代价函数主要用于刻画航迹优化问题的总体目标，而在第三章的具体实现中，优化变量将进一步转化为剪枝后关键位姿点的航向角和曲线半径等参数。换言之，本章给出的任务空间模型与约束表达，构成了后续参数优化模型建立的理论起点。
+
+\section{RRT 参考路径生成原理}
+RRT 是一种典型的基于随机采样的路径规划算法，其核心思想是在可行空间内不断进行随机采样，并将新采样点与现有树结构中的最近节点相连接，从而逐步扩展搜索树直至到达目标区域\cite{lavalle1998rapidlyexploring}。该方法具有实现简单、环境适应性较强以及在复杂空间中较易获得可行解等优点，因此常被用作路径规划阶段的初始解生成工具。对于本文研究而言，RRT 的主要作用在于快速构造一条满足基本避障要求的参考路径，而非直接输出最终可执行航迹。
+
+设搜索树为 $T$，随机采样点为 $q_{\mathrm{rand}}$，树中与之欧氏距离最近的节点为
+\begin{equation}
+	q_{\mathrm{near}}=\arg\min_{q\in T}\|q-q_{\mathrm{rand}}\|.
+\end{equation}
+在给定扩展步长 $\delta$ 的条件下，可沿 $q_{\mathrm{near}}$ 指向 $q_{\mathrm{rand}}$ 的方向生成新节点 $q_{\mathrm{new}}$。若由 $q_{\mathrm{near}}$ 至 $q_{\mathrm{new}}$ 的连线满足碰撞检测要求，则将 $q_{\mathrm{new}}$ 并入树结构，并继续执行随机扩展，直至搜索树进入目标邻域。需要指出的是，由于 RRT 生成的路径通常由多段折线组成，且可能包含较多冗余节点与尖锐转角，因此它更适合作为“可行路径生成器”，而不是无人机可直接跟踪执行的最终航迹表示。正因如此，后续仍需通过路径剪枝与曲率约束平滑等步骤对其进行进一步处理。
+
+\section{Dubins 曲线平滑原理}
+Dubins 在经典研究中证明：对于二维平面内具有最小转弯半径约束且航向连续的运动体，其最短路径可由圆弧段与直线段组合而成\cite{dubins1957curves}。常见的 Dubins 路径类型共有六类，即 $LSL$、$RSR$、$LSR$、$RSL$、$RLR$ 与 $LRL$，其中 $L$ 和 $R$ 分别表示左转与右转圆弧，$S$ 表示直线段。上述结论为受曲率约束飞行器的航迹平滑提供了明确而严格的几何基础，也是本文采用 Dubins 曲线进行后处理的理论依据。
+
+对于本文中的剪枝后航路点序列，可在相邻位姿点之间分别构造 Dubins 曲线，并通过多段曲线首尾相连的方式形成整体平滑航迹。若第 $i$ 个位姿点记为
+\begin{equation}
+	Q_i=(P_i,\theta_i), \qquad i=1,2,\ldots,N,
+\end{equation}
+则整条平滑航迹可表示为 $N-1$ 段 Dubins 曲线的组合。Dubins 曲线的引入，使路径后处理不再只是几何意义上的“连线平滑”，而是转化为一个同时满足起终位姿约束、曲率上界约束和局部可执行性要求的轨迹构造过程。相较于仅基于插值或样条函数的平滑方式，该方法更适合用于描述具有明确转向限制的无人机飞行航迹。
+
+\section{粒子群优化原理}
+粒子群优化算法通过模拟粒子群体协同搜索行为，在连续空间中迭代逼近目标函数的较优解\cite{kennedy1995particle}。对于第 $k$ 次迭代时的第 $i$ 个粒子，其速度与位置更新通常可写为
+\begin{align}
+	v_i^{k+1} &= \omega v_i^k + c_1 r_1\left(p_i^k-x_i^k\right) + c_2 r_2\left(g^k-x_i^k\right), \\
+	x_i^{k+1} &= x_i^k + v_i^{k+1},
+\end{align}
+其中 $\omega$ 为惯性权重，$c_1$ 和 $c_2$ 为学习因子，$r_1$ 和 $r_2$ 为 $[0,1]$ 区间内的随机数，$p_i^k$ 为个体最优位置，$g^k$ 为群体最优位置。
+
+在本文中，PSO 的作用并不是重新搜索整条参考路径，而是针对多段 Dubins 曲线构造过程中的中间位姿角、段间转弯半径等连续变量进行联合优化。与仅采用固定参数的平滑方式相比，该策略能够在既定参考路径框架内进一步压缩航迹长度，并在一定程度上改善局部连接的协调性与安全裕度。因此，PSO 在本文方法体系中承担的是参数层精细优化的角色，与 RRT 的可行路径搜索功能和 Dubins 曲线的几何平滑功能形成互补。
+
+\section{本章小结}
+本章围绕本文所需的核心理论展开，给出了二维任务空间建模、RRT 参考路径生成原理、Dubins 曲线平滑原理以及 PSO 参数优化机制。上述理论共同构成了第三章算法设计的基础。

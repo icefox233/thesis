@@ -1,0 +1,126 @@
+% !TeX root = ../main.tex
+
+\chapter{系统实现与仿真实验}
+
+\section{实验环境与数据来源}
+本文采用 MATLAB 环境完成算法复现与批量对比实验。仿真程序构建二维任务空间，地图范围为 $[0,1000]\times[0,1000]$，起点与终点坐标分别为 $(100,100)$ 和 $(900,900)$，对应航向角分别为 $60^\circ$ 和 $48^\circ$，随机种子固定为 42，以保证实验具有可重复性。障碍物场景分别来自 $\mathcal{O}_1$ 与 $\mathcal{O}_2$，每组场景均选取编号为 $1\sim100$ 的随机障碍地图。通过MATLAB 脚本批量测试，并采用统一的严格判定标准：仅接受算法自身输出的最终路径，任何回退结果一律记为 \texttt{error}。
+
+\section{实现参数与对比设置}
+为保证比较公平性，三种方法均在相同的任务空间、障碍物集合、起终点位姿与随机种子条件下运行，并按照一致的长度统计口径进行比较。本文所用无人机与规划参数设置尽可能贴近现实。其中，最小转弯半径设置为 \SI{70}{m}，RRT 扩展步长设置为 \SI{35}{m}，Dubins 轨迹采样步长设置为 \SI{8}{m}，目标判定阈值为 \SI{25}{m}，碰撞安全裕度设置为 \SI{5}{m}。整体实验框架主要围绕 RRT-Dubins-PSO 路线展开，并与现有二维曲率约束方法保持一致\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa}。
+
+Dubins-PSO 方法的基础粒子群参数为：粒子数 200、最大迭代次数 400、惯性权重 0.8、学习因子 $c_1=c_2=2.0$，并采用 \texttt{init\_sigma=0.8} 的初始扰动强度。考虑到可行解搜索的稳定性，批量报告中进一步使用了分级搜索策略：若初始配置未找到可行解，则依次提升至 320 个粒子/700 次迭代和 450 个粒子/1000 次迭代。三次 B 样条方法采用 \texttt{max\_iter=10000}、\texttt{sample\_count=5000}、\texttt{adjust\_step=0.15} 等参数设置；动态规避 RRT 基线采用同一 MATLAB 工程中的自编写RRT函数实现，其关键参数包括最大迭代次数 4000、扩展步长 \SI{50}{m}、目标采样概率 0.60、目标判定阈值 \SI{35}{m} 以及最大转角 $90^\circ$。该基线的设置意图在于与动态环境导航类方法形成比较参照，而非将其作为与本文完全同构的问题模型\cite{wang2022trajectory}。
+
+需要说明的是，动态规避 RRT 的统计长度取自其规划结果经 \texttt{prune} 函数处理后的路径长度，Dubins-PSO 与三次 B 样条方法则分别统计其最终优化航迹长度。虽然不同方法的输出形式并不完全一致，但三者均是在相同障碍场景和统一判定规则下得到的最终可执行结果，因此仍具有工程比较意义；同时，这种比较也有助于说明静态二维曲率约束方法与动态环境导航方法在目标侧重上的差异\cite{wang2022trajectory,huang20243d}。
+
+\section{评价指标}
+结合本文的研究目标与批量对比需求，实验采用以下指标进行量化分析：
+\begin{enumerate}
+	\item 成功数与错误数，用于衡量算法的可行性与鲁棒性；
+	\item 平均路径长度，用于衡量整体长度优化效果；
+	\item 最短路径长度与最长路径长度，用于观察算法上下界表现及异常值风险；
+	\item 中位数路径长度，用于在仅统计成功样本的前提下减弱异常值对结果的干扰；
+	\item 共同成功场景比较，用于分析在相同成功样本空间内各算法的相对长度优势；
+	\item 最短路径场景数，用于衡量各算法在单场景中的竞争力。
+\end{enumerate}
+
+\section{批量对比实验结果}
+表~\ref{tab:summary-ob1} 和表~\ref{tab:summary-ob2} 分别给出了两组 100 个随机障碍场景上的批量统计结果。
+
+\begin{table}[htbp]
+	\centering
+	\caption{$\mathcal{O}_1$ 场景集上的批量统计结果}
+	\label{tab:summary-ob1}
+	\begin{tabular}{lccccc}
+		\toprule
+		算法 & 成功数 & error 数 & 平均路径长度 / m & 最短路径长度 / m & 最长路径长度 / m \\
+		\midrule
+		三次 B 样条 & 76 & 24 & 2534.20 & 1131.37 & 104390.48 \\
+		Dubins-PSO & 98 & 2 & 1180.88 & 1131.57 & 1320.87 \\
+		动态规避 RRT & 100 & 0 & 1177.78 & 1131.37 & 1307.67 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{$\mathcal{O}_2$ 场景集上的批量统计结果}
+	\label{tab:summary-ob2}
+	\begin{tabular}{lccccc}
+		\toprule
+		算法 & 成功数 & error 数 & 平均路径长度 / m & 最短路径长度 / m & 最长路径长度 / m \\
+		\midrule
+		三次 B 样条 & 73 & 27 & 1434.48 & 1131.55 & 12447.26 \\
+		Dubins-PSO & 96 & 4 & 1213.61 & 1131.76 & 1483.80 \\
+		动态规避 RRT & 100 & 0 & 1235.61 & 1131.60 & 1610.02 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+从表中可以看出，三次 B 样条方法虽然在部分简单场景下能够得到较短路径，但成功率明显偏低，且存在极大的异常路径长度。例如，在 $\mathcal{O}_1$ 场景集中的最大路径长度达到 \SI{104390.48}{m}，远高于另外两种方法。该现象说明，仅依赖几何后验平滑而缺少曲率约束和可执行性校核时，算法稳定性较差，容易在复杂场景中产生失效或异常解，这一点也与曲率约束航迹优化研究中的分析结论相一致\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa,shiyanhong2025jiyugaijinrrtdewurenjilujingguihuasuanfayanjiu}。
+
+相比之下，Dubins-PSO 方法在两组场景中的成功率分别达到 98\% 和 96\%，较三次 B 样条方法分别提升 22 个和 23 个百分点；平均路径长度则分别缩短 53.40\% 和 15.40\%。这一结果表明，基于曲率约束的多段 Dubins 平滑结合 PSO 参数优化，能够在保持较高可行性的同时显著提升路径质量，并有效抑制异常长路径，这与相关 RRT-Dubins 优化研究的总体趋势一致\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa,wutian2025jiyuisrrtbiandianzhanfuzahuanjingxiaxunjianwurenjilujingguihua}。
+
+与动态规避 RRT 相比，Dubins-PSO 的整体表现同样具有较强竞争力。在 $\mathcal{O}_1$ 场景集上，Dubins-PSO 的平均路径长度为 \SI{1180.88}{m}，仅比动态规避 RRT 的 \SI{1177.78}{m} 高 \SI{3.10}{m}，相对差距仅为 0.26\%；在 $\mathcal{O}_2$ 场景集上，Dubins-PSO 的平均路径长度为 \SI{1213.61}{m}，较动态规避 RRT 的 \SI{1235.61}{m} 缩短了 \SI{22.00}{m}，相对优势为 1.78\%。这说明本文方法在路径长度上已经接近甚至超过动态规避 RRT，但在成功率上仍略低于其 100\% 的稳定表现。
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{figures/success-rate-comparison}
+	\caption{Dubins-PSO 与动态规避 RRT 的成功率对比}
+	\label{fig:success-rate}
+\end{figure}
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.75\textwidth]{figures/avg-length-comparison}
+	\caption{Dubins-PSO 与动态规避 RRT 的平均路径长度对比}
+	\label{fig:avg-length}
+\end{figure}
+
+图~\ref{fig:success-rate} 进一步直观展示了 Dubins-PSO 与动态规避 RRT 在成功率上的差异，可以看出后者在两组场景中均保持了 100\% 的可达性优势；图~\ref{fig:avg-length} 则表明，尽管 Dubins-PSO 在成功率上略逊一筹，但其平均路径长度已经与动态规避 RRT 非常接近，并在 \texttt{obstacle2} 场景中表现出更优的长度结果。
+
+\section{稳健性统计分析}
+仅使用均值进行比较容易受到异常值影响，因此本文进一步引入中位数和共同成功场景统计，以更客观地反映算法稳定性能。需要说明的是，本节中位数均基于各算法的成功样本计算，不将 \texttt{error} 样本纳入统计。对于 $\mathcal{O}_1$ 场景集，三次 B 样条、Dubins-PSO 和动态规避 RRT 的中位数路径长度分别为 \SI{1154.35}{m}、\SI{1154.86}{m} 和 \SI{1171.68}{m}；对于 $\mathcal{O}_2$ 场景集，对应中位数分别为 \SI{1191.38}{m}、\SI{1198.80}{m} 和 \SI{1212.90}{m}。可以看出，虽然三次 B 样条在部分成功场景中也能得到较短结果，但其失败率和异常值风险显著高于另外两种方法。相较之下，Dubins-PSO 在两组场景中均获得了比动态规避 RRT 更短的中位数路径，说明其在典型成功样本上的长度优化能力较强。
+
+进一步只考虑 Dubins-PSO 与动态规避 RRT 同时成功的场景。在 $\mathcal{O}_1$ 场景集中，Dubins-PSO 在 98 个共同成功场景中有 56 次优于动态规避 RRT、42 次劣于动态规避 RRT，平均仅长 \SI{4.31}{m}；在 $\mathcal{O}_2$ 场景集中，Dubins-PSO 在 96 个共同成功场景中有 68 次优于动态规避 RRT、28 次劣于动态规避 RRT，平均缩短 \SI{19.10}{m}。该结果表明，若将比较范围限定在双方均成功的样本中，Dubins-PSO 在路径长度上的竞争力更加明显，尤其在 $\mathcal{O}_2$ 场景集中表现出更稳定的相对优势。
+
+\section{最短路径场景数分析}
+为了进一步衡量各算法在单场景中的竞争力，表~\ref{tab:wins} 统计了各算法在两组场景中获得最短路径的场景数。其中，$\mathcal{O}_1$ 场景集包含并列最短情况，并列场景按各相关算法分别计数。
+
+\begin{table}[htbp]
+	\centering
+	\caption{各算法在批量场景中的最短路径场景数（含并列）}
+	\label{tab:wins}
+	\begin{tabular}{lccc}
+		\toprule
+		场景集 & Dubins-PSO & 动态规避 RRT & 三次 B 样条 \\
+		\midrule
+		$\mathcal{O}_1$ & 52 & 41 & 15 \\
+		$\mathcal{O}_2$ & 57 & 22 & 21 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+在 $\mathcal{O}_1$ 场景集上，Dubins-PSO 共在 52 个场景中取得最短路径，动态规避 RRT 和三次 B 样条分别在 41 个和 15 个场景中取得最短结果；其中有 8 个场景出现三次 B 样条与动态规避 RRT 并列最短的情况。在 $\mathcal{O}_2$ 场景集上，Dubins-PSO 获得 57 次最短结果，明显高于动态规避 RRT 的 22 次和三次 B 样条的 21 次。上述统计表明，Dubins-PSO 不仅在平均意义上具有较强竞争力，在大量单场景中也能稳定地产生较优路径。
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.68\textwidth]{figures/dubins-win-counts}
+	\caption{Dubins-PSO 在两组场景中的最短路径场景数}
+	\label{fig:dubins-wins}
+\end{figure}
+
+图~\ref{fig:dubins-wins} 进一步展示了 Dubins-PSO 在两组场景中的最短路径场景数。可以看出，无论是在存在并列最短的 $\mathcal{O}_1$ 场景集，还是在未出现并列最短的 $\mathcal{O}_1$ 场景集，Dubins-PSO 均表现出较强的单场景长度竞争力。
+
+\section{结果分析与讨论}
+综合上述结果，可以得到以下几点认识：
+\begin{enumerate}
+	\item 三次 B 样条方法更像是对已有离散路径的几何后处理，缺少对曲率约束与局部可执行性的系统优化，因此在复杂障碍环境中容易出现失败或异常长路径；
+	\item Dubins-PSO 通过将平滑过程与曲率约束、半径优化和位姿优化统一建模，在较高成功率前提下显著改善了路径长度表现，是本文最核心的有效性证据；
+	\item 动态规避 RRT 在鲁棒性上仍表现最好，成功率保持 100\%，说明其在路径可达性和搜索稳定性方面具有优势；
+	\item 从中位数、最短路径场景数以及共同成功场景的成对比较来看，Dubins-PSO 在成功样本中的长度表现优于或接近动态规避 RRT，因此更适合作为“面向曲率约束的航迹优化方法”写入论文结论。
+\end{enumerate}
+
+因此，本文在结论表述上不宜简单声称 Dubins-PSO 在所有指标上全面优于动态规避 RRT，而应更准确地表述为：Dubins-PSO 显著优于传统三次 B 样条方法，并在成功样本的路径长度优化方面优于或接近动态规避 RRT，但在成功率上仍有继续改进空间。
+
+\section{本章小结}
+本章基于两组各 100 个随机障碍场景的复现实验，完成了 Dubins-PSO、三次 B 样条和动态规避 RRT 三种方法的批量对比分析。实验结果表明，本文方法在保持较高成功率的同时，显著改善了传统平滑方法的路径长度与稳定性，并在大量场景中取得了最短路径结果。进一步结合中位数与共同成功场景统计，可以更清楚地看出 Dubins-PSO 在成功样本上的长度优势。这为论文后续的总结与展望提供了直接的数据支撑。

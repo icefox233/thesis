@@ -1,0 +1,186 @@
+\begin{thebibliography}{27}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}
+  \def\eprint#1#2{#2}
+\else
+  \def\doi#1{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+  \let\eprint\href
+\fi
+
+\bibitem[Yang et~al.(2023)Yang, Xiong, and Yan]{yang2023uav}
+Yang Y., Xiong X., Yan Y.
+\newblock {{UAV}} formation trajectory planning algorithms: {{A}}
+  review\allowbreak[J].
+\newblock Drones, 2023, 7\allowbreak (1): 62.
+
+\bibitem[Huang et~al.(2024)Huang, Li, Dai, Lu, and Duan]{huang20243d}
+Huang Y., Li H., Dai Y., Lu G., Duan M.
+\newblock A {{3D Path Planning Algorithm}} for {{UAVs Based}} on an {{Improved
+  Artificial Potential Field}} and {{Bidirectional RRT}}*\allowbreak[J].
+\newblock Drones, 2024, 8\allowbreak (12): 760.
+
+\bibitem[Dubins(1957)]{dubins1957curves}
+Dubins L.E.
+\newblock On {{Curves}} of {{Minimal Length}} with a {{Constraint}} on
+  {{Average Curvature}}, and with {{Prescribed Initial}} and {{Terminal
+  Positions}} and {{Tangents}}\allowbreak[J].
+\newblock American Journal of Mathematics, 1957, 79\allowbreak (3): 497-516.
+
+\bibitem[{王东振}\ 等(2024){王东振}, {张岳}, {赵宇}, and
+  {黄大庆}]{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa}
+{王东振}, {张岳}, {赵宇}, {黄大庆}.
+\newblock {基于RRT-Dubins的无人机航迹优化方法}\allowbreak[J].
+\newblock 兵工学报, 2024, 45\allowbreak (8): 2761-2773.
+
+\bibitem[LaValle(1998)]{lavalle1998rapidlyexploring}
+LaValle S.M.
+\newblock Rapidly-exploring random trees: {{A}} new tool for path
+  planning\allowbreak[R].
+\newblock Iowa State University, 1998.
+
+\bibitem[Kennedy et~al.(1995)Kennedy and Eberhart]{kennedy1995particle}
+Kennedy J., Eberhart R.
+\newblock Particle swarm optimization\allowbreak[A].
+\newblock Proceedings of {{ICNN}}'95 - {{International Conference}} on {{Neural
+  Networks}}: volume~4[C].
+\newblock 1995: 1942-1948.
+
+\bibitem[{鲜勇}\ 等(2025){鲜勇}, {郭靖}, and
+  {任乐亮}]{xianyong2025wurenjihangjiguihuazhinengsuanfayanjiuzongshua}
+{鲜勇}, {郭靖}, {任乐亮}.
+\newblock {无人机航迹规划智能算法研究综述}\allowbreak[J].
+\newblock 火箭军工程大学学报, 2025, 39\allowbreak (01): 106-121.
+
+\bibitem[{姚千}\ 等(2025){姚千} and
+  {杨洁}]{yaoqian2025gaijinasuanfazaisanweikongjianzhongwurenjidehangjiguihuaa}
+{姚千}, {杨洁}.
+\newblock
+  {改进A\textsuperscript{*}算法在三维空间中无人机的航迹规划}\allowbreak[J].
+\newblock 传感器与微系统, 2025, 44\allowbreak (3): 143-147, 151.
+
+\bibitem[{郑锴}\ 等(2022){郑锴}, {郑献民}, {殷少锋}, {林宏旭},
+  and
+  {孟庆豪}]{zhengkai2022jiyugaijinasuanfadewurenjirenwufenpeihehangjiguihuayouhuafangfa}
+{郑锴}, {郑献民}, {殷少锋}, {林宏旭}, {孟庆豪}.
+\newblock
+  {基于改进A*算法的无人机任务分配和航迹规划优化方法}\allowbreak[J].
+\newblock 电光与控制, 2022, 29\allowbreak (10): 7-11, 101.
+
+\bibitem[Kim et~al.(2025)Kim, Kang, and Ryoo]{kim2025realtime}
+Kim M.J., Kang T.Y., Ryoo C.K.
+\newblock Real-{{Time Path Planning}} for {{Unmanned Aerial Vehicles Based}} on
+  {{Compensated Voronoi Diagram}}\allowbreak[J].
+\newblock International Journal of Aeronautical and Space Sciences, 2025,
+  26\allowbreak (1): 235-244.
+
+\bibitem[Wang et~al.(2022)Wang, Li, and Li]{wang2022trajectory}
+Wang J., Li Y., Li R.
+\newblock Trajectory planning for {{UAV}} navigation in dynamic environments
+  with matrix alignment {{Dijkstra}}\allowbreak[J].
+\newblock Soft Computing, 2022, 26\allowbreak (22): 12599-12610.
+
+\bibitem[Kumar et~al.(2023)Kumar, Singh, and Tiwari]{kumar2023novel}
+Kumar R., Singh L., Tiwari R.
+\newblock Novel {{Reinforcement Learning Guided Enhanced Variable Weight Grey
+  Wolf Optimization}} ({{RLV-GWO}}) {{Algorithm}} for {{Multi-UAV Path
+  Planning}}\allowbreak[J].
+\newblock Wireless Personal Communications, 2023, 131\allowbreak (3):
+  2093-2123.
+
+\bibitem[{童百铭}(2023)]{tongbaiming2023weixingduoxuanyiwurenjiweizhiquyuzizhutansuoguijiguihuayanjiu}
+{童百铭}.
+\newblock
+  {微型多旋翼无人机未知区域自主探索轨迹规划研究}\allowbreak[D].
+\newblock 国防科技大学, 2023.
+
+\bibitem[{蔡一迪}(2025)]{caiyidi2025fuzahuanjingxiaxuanyiwurenjizizhufeixingfangfayanjiu}
+{蔡一迪}.
+\newblock
+  {复杂环境下旋翼无人机自主飞行方法研究}\allowbreak[Z].
+\newblock 哈尔滨工业大学, 2025.
+
+\bibitem[{吴田}\ 等(2025){吴田}, {王瑜}, {许国伟}, {邱中华},
+  {普子恒}, and
+  {黎鹏}]{wutian2025jiyuisrrtbiandianzhanfuzahuanjingxiaxunjianwurenjilujingguihua}
+{吴田}, {王瑜}, {许国伟}, {邱中华}, {普子恒}, {黎鹏}.
+\newblock
+  {基于IS-RRT\textsuperscript{*}变电站复杂环境下巡检无人机路径规划}\allowbreak[J].
+\newblock 机械设计, 2025.
+
+\bibitem[{武煜}\ 等(2025){武煜} and
+  {张晖}]{wuyu2025rengongshichangxiagaijinrrtdewurenjiduorenwudiansanweilujingguihuasuanfa}
+{武煜}, {张晖}.
+\newblock
+  {人工势场下改进RRT\textsuperscript{*}的无人机多任务点三维路径规划算法}\allowbreak[J].
+\newblock 计算机应用, 2025, 45\allowbreak (S2): 346-351.
+
+\bibitem[{石艳红}(2025)]{shiyanhong2025jiyugaijinrrtdewurenjilujingguihuasuanfayanjiu}
+{石艳红}.
+\newblock {基于改进RRT*的无人机路径规划算法研究}\allowbreak[Z].
+\newblock 大连交通大学, 2025.
+
+\bibitem[{谢青松}(2022)]{xieqingsong2022jiyugaijinrrtsuanfayidongjiqirenlujingguihuayanjiu}
+{谢青松}.
+\newblock
+  {基于改进RRT*算法移动机器人路径规划研究}\allowbreak[Z].
+\newblock 湘潭大学, 2022.
+
+\bibitem[Debnath et~al.(2024)Debnath, Vanegas, and
+  Boiteau]{debnath2024integrated}
+Debnath D., Vanegas F., Boiteau S.
+\newblock An integrated geometric obstacle avoidance and genetic algorithm
+  {{TSP}} model for {{UAV}} path planning\allowbreak[J].
+\newblock Drones, 2024, 8\allowbreak (7): 302.
+
+\bibitem[{张浩}\ 等(2025){张浩} and
+  {刘薇}]{zhanghao2025jiyugaijinyiqunsuanfadejiqirenlujingguihua}
+{张浩}, {刘薇}.
+\newblock {基于改进蚁群算法的机器人路径规划}\allowbreak[J].
+\newblock 科学技术与工程, 2025, 25\allowbreak (3): 1142-1149.
+
+\bibitem[{赵桐}(2025)]{zhaotong2025wurenjihangjizhinengguihuasuanfayanjiu}
+{赵桐}.
+\newblock {无人机航迹智能规划算法研究}\allowbreak[Z].
+\newblock 长春工业大学, 2025.
+
+\bibitem[{骆文冠}(2025)]{luowenguan2025jiyuzhinengsuanfadewurenjiyingjihangjiyouhuayanjiu}
+{骆文冠}.
+\newblock
+  {基于智能算法的无人机应急航迹优化研究}\allowbreak[Z].
+\newblock 南京信息工程大学, 2025.
+
+\bibitem[{张岳}(2025)]{zhangyue2025wurenjihangjiguihuaqinglianghuayouhuasuanfayanjiu}
+{张岳}.
+\newblock {无人机航迹规划轻量化优化算法研究}\allowbreak[Z].
+\newblock 扬州大学, 2025.
+
+\bibitem[Tang et~al.(2023)Tang and Ma]{tang2023mixeda}
+Tang J., Ma H.
+\newblock Mixed {{Integer Programming}} for {{Time-Optimal Multi-Robot Coverage
+  Path Planning}} with {{Efficient Heuristics}}\allowbreak[M].
+\newblock arXiv, 2023.
+
+\bibitem[{邓红宇}(2025)]{denghongyu2025wurenjiduorenwujiquyufugailujingguihuasuanfayanjiu}
+{邓红宇}.
+\newblock
+  {无人机多任务及区域覆盖路径规划算法研究}\allowbreak[Z].
+\newblock 内蒙古大学, 2025.
+
+\bibitem[{焦健}(2025)]{jiaojian2025wurenjidimianzhanshejijihangjiguihuasuanfadeyanjiu}
+{焦健}.
+\newblock
+  {无人机地面站设计及航迹规划算法的研究}\allowbreak[Z].
+\newblock 桂林电子科技大学, 2025.
+
+\bibitem[{陈方正}\ 等(2021){陈方正} and
+  {郝绍杰}]{chenfangzheng2021dongtaiweixiehuanjingxiadanwurenjicexiangdingweihangjiyouhuasuanfa}
+{陈方正}, {郝绍杰}.
+\newblock
+  {动态威胁环境下单无人机测向定位航迹优化算法}\allowbreak[J].
+\newblock 国防科技大学学报, 2021, 43\allowbreak (5): 137-143.
+
+\end{thebibliography}

@@ -1,0 +1,22 @@
+%%
+%% 05.tex
+%% 实验
+%%
+
+\chapter{总结与展望}
+
+\section{全文总结}
+本文围绕二维静态障碍环境中的单无人机航迹优化问题，构建了一条基于 RRT、Dubins 曲线和 PSO 的算法设计路线。针对传统采样路径存在折点冗余、难以直接满足最小转弯半径约束以及路径长度优化不足等问题，本文首先利用 RRT 生成无碰撞参考路径，其次通过贪心剪枝提取关键航路点，再采用多段 Dubins 曲线构造满足曲率约束的连续航迹，最后利用粒子群优化算法对中间位姿角和曲线半径进行联合优化，从而兼顾航迹可执行性与路径长度优化目标。
+
+基于两组各 100 个随机障碍场景的批量复现实验，本文方法获得了较为明确的数据支撑。Dubins-PSO 在两组场景中的成功率分别达到 98\% 和 96\%，相较三次 B 样条方法分别提升 22 个和 23 个百分点，平均路径长度分别缩短 53.40\% 和 15.40\%。与动态规避 RRT 相比，Dubins-PSO 在 $\mathcal{O}_1$  场景集上的平均路径仅高 0.26\%，在 $\mathcal{O}_2$ 场景集上则缩短 1.78\%；在共同成功场景比较中，Dubins-PSO 分别有 56 次和 68 次取得更短路径。上述结果说明，本文方法不仅能够显著优于传统三次 B 样条平滑方法，而且在成功样本中表现出较强的路径长度竞争力。
+
+综合全文可以认为，本文已经完成了从问题建模、算法设计到批量实验验证的完整研究闭环。本文的主要价值不在于提出全新的理论模型，而在于将已有有效方法整合为一套清晰、可复现、可验证的单无人机航迹优化实现方案，并基于批量实验结果对其有效性进行了较为充分的论证。
+
+\section{研究不足}
+尽管本文方法在路径长度优化方面取得了较好结果，但仍存在一些不足。首先，Dubins-PSO 的成功率仍略低于动态规避 RRT，说明当前优化流程在少数复杂场景下仍可能出现收敛失败或路径不可行的问题。其次，本文主要面向二维静态障碍环境展开研究，尚未覆盖三维空间、动态障碍物以及更复杂的飞行动力学约束，而现有研究已经在三维多任务点规划、复杂环境自主飞行和动态威胁规避等方面给出了更高维度的研究线索\cite{wuyu2025rengongshichangxiagaijinrrtdewurenjiduorenwudiansanweilujingguihuasuanfa,caiyidi2025fuzahuanjingxiaxuanyiwurenjizizhufeixingfangfayanjiu,chenfangzheng2021dongtaiweixiehuanjingxiadanwurenjicexiangdingweihangjiyouhuasuanfa}。再次，虽然批量实验已经能够支撑本文结论，但对失败案例的成因分析仍不够充分，尤其是在障碍物密集或通道狭窄场景下，算法性能变化机理仍有进一步讨论空间。
+
+\section{后续工作展望}
+针对上述不足，后续工作可从以下几个方向继续推进。其一，可从初始粒子设置、惩罚函数设计和可行性判定机制等方面进一步优化 Dubins-PSO，以提升复杂场景下的成功率，并可结合轻量化优化与智能规划的研究思路降低工程实现复杂度\cite{zhangyue2025wurenjihangjiguihuaqinglianghuayouhuasuanfayanjiu,zhaotong2025wurenjihangjizhinengguihuasuanfayanjiu}。其二，可系统分析失败场景的共同特征，例如障碍物密度、狭窄通道宽度以及关键航点分布规律，从而为算法改进提供更有针对性的依据。其三，在条件允许时，可将二维静态场景扩展到三维或弱动态环境，以验证算法的泛化能力，并吸收实时 Voronoi 规划、未知区域自主探索与多任务覆盖路径规划中的相关建模经验\cite{kim2025realtime,tongbaiming2023weixingduoxuanyiwurenjiweizhiquyuzizhutansuoguijiguihuayanjiu,denghongyu2025wurenjiduorenwujiquyufugailujingguihuasuanfayanjiu}。其四，可引入更多对比方法，如固定半径 Dubins、改进 B 样条、改进 A*、改进蚁群或双向 RRT 类方法，使实验结论更加全面\cite{yaoqian2025gaijinasuanfazaisanweikongjianzhongwurenjidehangjiguihuaa,zhanghao2025jiyugaijinyiqunsuanfadejiqirenlujingguihua,wutian2025jiyuisrrtbiandianzhanfuzahuanjingxiaxunjianwurenjilujingguihua}。
+
+总体而言，本文已经基于真实复现数据表明：在单无人机二维航迹优化问题中，Dubins-PSO 方法显著优于传统三次 B 样条平滑方法，并在成功样本的路径长度优化方面优于或接近动态规避 RRT。该结论为后续完善程序实现、补充失败场景分析以及正式提交毕业论文奠定了较好的基础。
+

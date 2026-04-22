@@ -1,0 +1,70 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: hfutthesis-numerical.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 150 items from 100.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: references/hfut.bib
+Warning--entry type for "zhangyue2025wurenjihangjiguihuaqinglianghuayouhuasuanfayanjiu" isn't style-file defined
+--line 152 of file references/hfut.bib
+Warning--entry type for "shiyanhong2025jiyugaijinrrtdewurenjilujingguihuasuanfayanjiu" isn't style-file defined
+--line 191 of file references/hfut.bib
+Warning--entry type for "xieqingsong2022jiyugaijinrrtsuanfayidongjiqirenlujingguihuayanjiu" isn't style-file defined
+--line 226 of file references/hfut.bib
+Warning--entry type for "caiyidi2025fuzahuanjingxiaxuanyiwurenjizizhufeixingfangfayanjiu" isn't style-file defined
+--line 280 of file references/hfut.bib
+Warning--entry type for "denghongyu2025wurenjiduorenwujiquyufugailujingguihuasuanfayanjiu" isn't style-file defined
+--line 303 of file references/hfut.bib
+Warning--entry type for "jiaojian2025wurenjidimianzhanshejijihangjiguihuasuanfadeyanjiu" isn't style-file defined
+--line 324 of file references/hfut.bib
+Warning--entry type for "luowenguan2025jiyuzhinengsuanfadewurenjiyingjihangjiyouhuayanjiu" isn't style-file defined
+--line 346 of file references/hfut.bib
+Warning--entry type for "zhaotong2025wurenjihangjizhinengguihuasuanfayanjiu" isn't style-file defined
+--line 401 of file references/hfut.bib
+You've used 27 entries,
+            5354 wiz_defined-function locations,
+            1204 strings with 13139 characters,
+and the built_in function-call counts, 122531 in all, are:
+= -- 3521
+> -- 12261
+< -- 16718
++ -- 5579
+- -- 1232
+* -- 1029
+:= -- 18077
+add.period$ -- 82
+call.type$ -- 27
+change.case$ -- 37
+chr.to.int$ -- 4628
+cite$ -- 27
+duplicate$ -- 675
+empty$ -- 1649
+format.name$ -- 612
+if$ -- 31370
+int.to.chr$ -- 1
+int.to.str$ -- 28
+missing$ -- 0
+newline$ -- 150
+num.names$ -- 81
+pop$ -- 4626
+preamble$ -- 1
+purify$ -- 27
+quote$ -- 0
+skip$ -- 11900
+stack$ -- 0
+substring$ -- 6372
+swap$ -- 29
+text.length$ -- 533
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 309
+warning$ -- 0
+while$ -- 569
+width$ -- 0
+write$ -- 381
+(There were 8 warnings)

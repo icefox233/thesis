@@ -5,3 +5,76 @@
 
 % !TeX root = ../main.tex
 
+\chapter{单无人机航迹优化算法设计}
+
+\section{算法总体框架}
+本文设计的单无人机航迹优化算法由四个主要环节组成：参考路径生成、路径剪枝、多段 Dubins 曲线平滑以及 PSO 参数优化。其核心思想是先利用 RRT 在复杂障碍环境中快速获得一条无碰撞折线路径，再通过剪枝压缩冗余节点规模，随后采用多段 Dubins 曲线建立满足最小转弯半径约束的连续航迹模型，最后借助 PSO 对中间位姿和曲线半径进行联合优化，从而在统一框架下兼顾可行性、可执行性与路径长度\cite{lavalle1998rapidlyexploring,dubins1957curves,kennedy1995particle,wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa}。
+
+上述四个环节之间具有明确的层次关系。RRT 负责解决“能否到达”的问题，贪心剪枝负责降低路径描述复杂度，Dubins 曲线负责将离散航路点转换为满足曲率约束的连续航迹，而 PSO 则进一步解决“如何在可执行前提下获得更优连接参数”的问题。由此，本文方法构成了一条由离散搜索到连续优化逐步递进的航迹生成流程。
+
+\section{基于 RRT 的参考路径生成}
+参考路径生成阶段以起点 $P_s$ 为树根，在二维任务空间中持续采样随机点。对于每个随机样本，首先搜索树中与之距离最近的扩展节点，再按照给定步长产生候选新节点；若连线段通过碰撞检测，则将该节点并入搜索树，直至树结构到达目标邻域。
+
+为保证后续平滑处理具有足够的安全裕度，路径生成阶段除基本碰撞检测外，还需在障碍物外侧预留安全距离 $d_{\min}$。若以 $q_{\mathrm{near}}$ 为最近节点、$q_{\mathrm{rand}}$ 为随机采样点，则新节点可写为
+\begin{equation}
+	q_{\mathrm{new}} = q_{\mathrm{near}} + \delta \frac{q_{\mathrm{rand}}-q_{\mathrm{near}}}{\|q_{\mathrm{rand}}-q_{\mathrm{near}}\|},
+\end{equation}
+其中 $\delta$ 为扩展步长。由此获得的参考路径虽然仍存在较多折点，但已满足无碰撞与基本可达要求，可为后续航迹优化提供可行基础。
+
+\section{贪心剪枝策略}
+由于 RRT 的随机扩展特性，原始参考路径通常包含大量中间冗余点。若直接对全部航路点进行 Dubins 曲线拼接，不仅会增加优化变量数量，还可能导致局部连接过于碎片化，进而降低整体航迹质量。为此，本文采用基于可视连通性的贪心剪枝策略，对参考路径进行关键点压缩\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa}。
+
+设原始路径节点序列为 $\{P_1,P_2,\ldots,P_m\}$。剪枝时从当前保留节点出发，依次检测其与后续较远节点之间的直线连通性；若两点之间的连线满足避障要求，则说明中间节点不再是必要拐点，可予以删除；若不可直接连通，则保留最近的可行节点作为新的关键航路点。经剪枝后，可得到更紧凑的航路点序列
+\begin{equation}
+	\mathcal{P}=\{P_1,P_2,\ldots,P_N\}, \qquad N \ll m.
+\end{equation}
+该过程在不破坏全局可达性的前提下，减少了后续连续优化变量的维度，也为多段曲线构造提供了更清晰的几何骨架。
+
+\section{多段 Dubins 曲线构造}
+在剪枝后的关键航路点序列基础上，为每个中间航路点引入姿态角参数，构造位姿点\cite{dubins1957curves,wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa}
+\begin{equation}
+	Q_i=(P_i,\theta_i), \qquad i=1,2,\ldots,N.
+\end{equation}
+其中起点与终点的姿态角由任务条件给定，中间位姿角作为待优化变量。随后在相邻位姿点 $Q_i$ 与 $Q_{i+1}$ 之间构造一段 Dubins 曲线 $D_i$，并将 $N-1$ 段曲线顺序拼接，形成整体平滑航迹
+\begin{equation}
+	\sigma = \{D_1,D_2,\ldots,D_{N-1}\}.
+\end{equation}
+
+为了保证每段曲线满足无人机运动学约束，曲线半径应满足
+\begin{equation}
+	R_i \ge r_{\min}, \qquad i=1,2,\ldots,N-1.
+\end{equation}
+同时，中间位姿角的取值范围需结合局部航向趋势和障碍物分布进行限定，以避免优化过程出现大量无效搜索。由此，Dubins 曲线构造阶段实质上完成了从离散关键点序列到连续曲率约束航迹的映射。
+
+\section{PSO 优化模型}
+在航迹平滑阶段，优化变量主要包括中间位姿角和各段曲线半径。此类基于群智能算法的连续参数寻优方式已被广泛用于复杂约束 UAV 航迹规划\cite{kennedy1995particle,kumar2023novel}。定义粒子的位置向量为
+\begin{equation}
+	X=\left[\theta_2,\theta_3,\ldots,\theta_{N-1},R_1,R_2,\ldots,R_{N-1}\right].
+\end{equation}
+当关键航路点数为 $N$ 时，优化变量维数为 $2N-3$。由于第二章中的总体目标 $J(\sigma)$ 已在 Dubins 曲线构造阶段转化为参数化航迹优化问题，因此可进一步构造如下惩罚型目标函数
+\begin{equation}
+	f(X)=\sum_{i=1}^{N-1} L(D_i)+\lambda_1 C_{\mathrm{obs}}+\lambda_2 C_{\mathrm{bound}},
+\end{equation}
+其中 $L(D_i)$ 为第 $i$ 段 Dubins 曲线长度，$C_{\mathrm{obs}}$ 为障碍物惩罚项，$C_{\mathrm{bound}}$ 为变量越界惩罚项，$\lambda_1$ 与 $\lambda_2$ 为惩罚系数。若某粒子生成的路径碰撞障碍物或不满足半径约束，则通过较大惩罚值降低其适应度。由于 Dubins 曲线已经保证了曲率约束航迹的几何形式，因此式中并未单独保留显式平滑项，而是将其主要体现在曲率受限连接结构与可行性判定之中。
+
+\section{算法流程}
+结合上述设计，本文方法的总体流程可概括如下：
+
+\begin{algorithm}[htbp]
+	\caption{基于 RRT-Dubins-PSO 的单无人机航迹优化流程}
+	\KwIn{任务空间 $S$，障碍物集合 $H$，起终点位姿 $(P_s,\theta_s)$、$(P_g,\theta_g)$}
+	\KwOut{优化后的平滑航迹 $\sigma^\star$}
+	使用 RRT 生成无碰撞参考路径\;
+	对参考路径执行贪心剪枝，得到关键航路点序列\;
+	为中间航路点设置待优化姿态角，构造多段 Dubins 曲线模型\;
+	初始化粒子群，设置半径约束和姿态角范围\;
+	\While{未达到停止条件}{
+		计算每个粒子的航迹长度与惩罚项\;
+		更新个体最优和全局最优\;
+		按 PSO 公式更新粒子速度与位置\;
+	}
+	输出全局最优粒子对应的平滑航迹\;
+\end{algorithm}
+
+\section{本章小结}
+本章完成了本文核心算法的结构设计，明确了参考路径生成、冗余点剪枝、多段 Dubins 平滑以及 PSO 联合优化之间的逻辑关系。该方法既保留了 RRT 的可行性搜索优势，又通过曲线建模与参数优化提升了航迹可执行性，为下一章的仿真实现提供了直接依据。
