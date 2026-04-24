@@ -3,7 +3,10 @@
     "allow": [
       "Bash(pandoc \"E:\\\\cursor_file\\\\template\\\\合肥工业大学毕业设计（论文）写作规范.docx\" -t plain)",
       "Bash(python3 -c \"from docx import Document; doc = Document\\('E:/cursor_file/template/合肥工业大学毕业设计（论文）写作规范.docx'\\); print\\('\\\\n'.join\\([p.text for p in doc.paragraphs]\\)\\)\")",
-      "Bash(python *)"
+      "Bash(python *)",
+      "Bash(pandoc \"合肥工业大学毕业设计（论文）写作规范.docx\" -t plain)",
+      "mcp__MiniMax__web_search",
+      "WebFetch(domain:github.com)"
     ]
   }
 }
