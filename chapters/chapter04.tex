@@ -30,30 +30,30 @@ Dubins-PSO 方法的基础粒子群参数为：粒子数 200、最大迭代次�
 	\centering
 	\caption{$\mathcal{O}_1$ 场景集上的批量统计结果}
 	\label{tab:summary-ob1}
-	\begin{tabular}{lccccc}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccccc}
 		\toprule
-		算法 & 成功数 & error 数 & 平均路径长度 / m & 最短路径长度 / m & 最长路径长度 / m \\
+		算法 & 成功数 & error 数 & \shortstack{平均路径\\长度 / m} & \shortstack{最短路径\\长度 / m} & \shortstack{最长路径\\长度 / m} \\
 		\midrule
 		三次 B 样条 & 76 & 24 & 2534.20 & 1131.37 & 104390.48 \\
 		Dubins-PSO & 98 & 2 & 1180.88 & 1131.57 & 1320.87 \\
 		动态规避 RRT & 100 & 0 & 1177.78 & 1131.37 & 1307.67 \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 \begin{table}[htbp]
 	\centering
 	\caption{$\mathcal{O}_2$ 场景集上的批量统计结果}
 	\label{tab:summary-ob2}
-	\begin{tabular}{lccccc}
+	\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xccccc}
 		\toprule
-		算法 & 成功数 & error 数 & 平均路径长度 / m & 最短路径长度 / m & 最长路径长度 / m \\
+		算法 & 成功数 & error 数 & \shortstack{平均路径\\长度 / m} & \shortstack{最短路径\\长度 / m} & \shortstack{最长路径\\长度 / m} \\
 		\midrule
 		三次 B 样条 & 73 & 27 & 1434.48 & 1131.55 & 12447.26 \\
 		Dubins-PSO & 96 & 4 & 1213.61 & 1131.76 & 1483.80 \\
 		动态规避 RRT & 100 & 0 & 1235.61 & 1131.60 & 1610.02 \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 \end{table}
 
 从表中可以看出，三次 B 样条方法虽然在部分简单场景下能够得到较短路径，但成功率明显偏低，且存在极大的异常路径长度。例如，在 $\mathcal{O}_1$ 场景集中的最大路径长度达到 \SI{104390.48}{m}，远高于另外两种方法。该现象说明，仅依赖几何后验平滑而缺少曲率约束和可执行性校核时，算法稳定性较差，容易在复杂场景中产生失效或异常解，这一点也与曲率约束航迹优化研究中的分析结论相一致\cite{wangdongzhen2024jiyurrtdubinsdewurenjihangjiyouhuafangfa,shiyanhong2025jiyugaijinrrtdewurenjilujingguihuasuanfayanjiu}。

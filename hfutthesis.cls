@@ -34,6 +34,7 @@
 
 \providecommand{\hfutmakefront}{%
   \maketitle
+  \makestatement
   \frontmatter
 }
 

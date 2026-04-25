@@ -2,8 +2,8 @@
 \addvspace {10.0pt}
 \addvspace {10.0pt}
 \addvspace {10.0pt}
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Dubins-PSO 与动态规避 RRT 的成功率对比}}{14}{figure.caption.9}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Dubins-PSO 与动态规避 RRT 的平均路径长度对比}}{15}{figure.caption.10}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces Dubins-PSO 在两组场景中的最短路径场景数}}{16}{figure.caption.12}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Dubins-PSO 与动态规避 RRT 的成功率对比}}{15}{figure.caption.4}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Dubins-PSO 与动态规避 RRT 的平均路径长度对比}}{16}{figure.caption.5}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Dubins-PSO 在两组场景中的最短路径场景数}}{17}{figure.caption.7}%
 \addvspace {10.0pt}
 \contentsfinish 
