@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.12)  25 APR 2026 08:02
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.12)  26 APR 2026 07:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1035,10 +1035,10 @@ Package siunitx Info: Option "separate-uncertainty" has been deprecated in
 (siunitx)             Use "uncertainty-mode = separate" as a replacement.
 
 \hfut@lof@label@width=\skip101
-Package hyperref Info: Option `unicode' set `true' on input line 251.
-Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 251.
+Package hyperref Info: Option `unicode' set `true' on input line 288.
+Package hyperref Info: Option `bookmarksnumbered' set `true' on input line 288.
 
-Package hyperref Info: Option `bookmarksopen' set `true' on input line 251.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 288.
 ))
 Package translations Info: No language package found. I am going to use `englis
 h' as default language. on input line 16.
@@ -1340,20 +1340,20 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
  [9] [10
 
 ] (./chapters/chapter01.tex
-1
+第一章
 [1
 
 
 ] [2] [3] [4]) (./chapters/chapter02.tex [5]
-2
+第二章
 [6
 
 ] [7] [8]) (./chapters/chapter03.tex [9]
-3
+第三章
 [10
 
 ] [11]) (./chapters/chapter04.tex [12]
-4
+第四章
 
 Package fontspec Info: 
 (fontspec)             Could not resolve font "FangSong/BI" (it probably
@@ -1393,7 +1393,7 @@ File: figures/avg-length-comparison.png Graphic file (type bmp)
 File: figures/dubins-win-counts.png Graphic file (type bmp)
 <figures/dubins-win-counts.png>
  [17]) (./chapters/chapter05.tex [18]
-5
+第五章
 [19
 
 ]) (./chapters/chapter06.tex) [20] (./main.bbl [21
@@ -1408,15 +1408,15 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2022/07/14>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 35FDAEB03A22C8A5AB545FB9E120522B;4457.
+(rerunfilecheck)             Checksum: 5A2E9D68DE1426D16DB26E23D65D0441;4552.
  ) 
 Here is how much of TeX's memory you used:
- 24165 strings out of 468168
- 560653 string characters out of 5436524
- 944829 words of memory out of 5000000
- 52476 multiletter control sequences out of 15000+600000
- 642028 words of font info for 182 fonts, out of 8000000 for 9000
+ 24138 strings out of 468168
+ 558898 string characters out of 5436524
+ 945162 words of memory out of 5000000
+ 52451 multiletter control sequences out of 15000+600000
+ 642012 words of font info for 180 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  121i,12n,141p,1208b,1140s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (41 pages, 475136 bytes).
+Output written on main.pdf (41 pages).

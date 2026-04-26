@@ -1,15 +1,15 @@
-\contentsline {chapter}{\numberline {1}绪论}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {第一章}绪论}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}研究背景与意义}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}国内外研究现状}{2}{section.1.2}%
 \contentsline {section}{\numberline {1.3}本文主要工作与创新点}{4}{section.1.3}%
 \contentsline {section}{\numberline {1.4}论文结构安排}{5}{section.1.4}%
-\contentsline {chapter}{\numberline {2}相关理论与问题建模}{6}{chapter.2}%
+\contentsline {chapter}{\numberline {第二章}相关理论与问题建模}{6}{chapter.2}%
 \contentsline {section}{\numberline {2.1}任务空间与约束建模}{6}{section.2.1}%
 \contentsline {section}{\numberline {2.2}RRT 参考路径生成原理}{7}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Dubins 曲线平滑原理}{8}{section.2.3}%
 \contentsline {section}{\numberline {2.4}粒子群优化原理}{8}{section.2.4}%
 \contentsline {section}{\numberline {2.5}本章小结}{9}{section.2.5}%
-\contentsline {chapter}{\numberline {3}单无人机航迹优化算法设计}{10}{chapter.3}%
+\contentsline {chapter}{\numberline {第三章}单无人机航迹优化算法设计}{10}{chapter.3}%
 \contentsline {section}{\numberline {3.1}算法总体框架}{10}{section.3.1}%
 \contentsline {section}{\numberline {3.2}基于 RRT 的参考路径生成}{10}{section.3.2}%
 \contentsline {section}{\numberline {3.3}贪心剪枝策略}{10}{section.3.3}%
@@ -17,7 +17,7 @@
 \contentsline {section}{\numberline {3.5}PSO 优化模型}{11}{section.3.5}%
 \contentsline {section}{\numberline {3.6}算法流程}{12}{section.3.6}%
 \contentsline {section}{\numberline {3.7}本章小结}{12}{section.3.7}%
-\contentsline {chapter}{\numberline {4}系统实现与仿真实验}{13}{chapter.4}%
+\contentsline {chapter}{\numberline {第四章}系统实现与仿真实验}{13}{chapter.4}%
 \contentsline {section}{\numberline {4.1}实验环境与数据来源}{13}{section.4.1}%
 \contentsline {section}{\numberline {4.2}实现参数与对比设置}{13}{section.4.2}%
 \contentsline {section}{\numberline {4.3}评价指标}{14}{section.4.3}%
@@ -26,7 +26,7 @@
 \contentsline {section}{\numberline {4.6}最短路径场景数分析}{17}{section.4.6}%
 \contentsline {section}{\numberline {4.7}结果分析与讨论}{18}{section.4.7}%
 \contentsline {section}{\numberline {4.8}本章小结}{18}{section.4.8}%
-\contentsline {chapter}{\numberline {5}总结与展望}{19}{chapter.5}%
+\contentsline {chapter}{\numberline {第五章}总结与展望}{19}{chapter.5}%
 \contentsline {section}{\numberline {5.1}全文总结}{19}{section.5.1}%
 \contentsline {section}{\numberline {5.2}研究不足}{19}{section.5.2}%
 \contentsline {section}{\numberline {5.3}后续工作展望}{20}{section.5.3}%

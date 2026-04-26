@@ -37,12 +37,23 @@
   \makestatement
   \frontmatter
 }
+% 文档顺序要求（人工核对版）前置部分：
+% 1) 封面（中文第一页）
+% 2) 中文扉页
+% 3) 英文扉页
+% 4) 独创性声明与版权使用授权书
+% 5) 进入 frontmatter（摘要/目录/插图清单/表格清单等前置章节）
 
 \providecommand{\hfutmakelists}{%
   \tableofcontents
   \listoffigures
   \listoftables
 }
+% 前置目录类页面顺序（人工核对版）：
+% - 目录
+% - 插图清单（无图可省）
+% - 表格清单（无表可省）
+% 符号说明表：规范为“若有”；本模板不强制生成该页。
 
 \providecommand{\hfutmain}{%
   \mainmatter
@@ -53,6 +64,9 @@
   \bibliographystyle{hfutthesis-numerical}%
   \bibliography{#1}%
 }
+% 参考文献入口说明：
+% - 本文件负责调用 \bibliographystyle 和 \bibliography（文献数据库路径）
+% - 参考文献“标题/字号/行距/悬挂缩进”等版式在 base class 中定义
 
 \providecommand{\hfutchapterinclude}[1]{%
   \input{chapters/#1}%
